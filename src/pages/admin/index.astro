@@ -2,20 +2,49 @@
 ---
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Administration · FC Vacresse</title>
-<style>
-*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,sans-serif;background:#f3f3f4;color:#0e0e10}
-header{background:#0e0e10;color:#fff;padding:12px 20px;display:flex;gap:14px;align-items:center;border-bottom:3px solid #e10613}header b{font-size:1.1rem;letter-spacing:.06em}header span{margin-left:auto;opacity:.7}
-button{font:inherit;cursor:pointer;border:1px solid #c9c9ce;background:#fff;border-radius:6px;padding:8px 14px}button.pri,#add,#pub{background:#e10613;color:#fff;border-color:#e10613;font-weight:700}
-#login{max-width:380px;margin:80px auto;background:#fff;padding:28px;border-top:4px solid #e10613}label{display:block;margin:0 0 14px;font-weight:600}input,select,textarea{display:block;width:100%;margin-top:4px;padding:10px;border:1px solid #c9c9ce;border-radius:6px;font:inherit}input[type=checkbox]{width:auto}
-main{max-width:1100px;margin:0 auto;padding:18px}#tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}#tabs button.on{background:#0e0e10;color:#fff}
-.tool{display:flex;gap:10px;margin-bottom:12px;align-items:center}.tool select{width:auto;margin:0}table{width:100%;border-collapse:collapse;background:#fff}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid #e3e3e6}th{background:#fafafa;font-size:.8rem;text-transform:uppercase;letter-spacing:.06em}td.act{text-align:right;white-space:nowrap}.del{color:#b00020}
-dialog{border:0;border-radius:10px;padding:24px;width:min(560px,94vw);max-height:92vh;overflow:auto}dialog::backdrop{background:rgba(0,0,0,.5)}.bar2{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}.thumb{width:90px;height:60px;object-fit:cover;display:block;margin:6px 0}
-#msg{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);padding:12px 20px;border-radius:8px;color:#fff;z-index:9}#msg.ok{background:#0a7a3d}#msg.err{background:#b00020}#lerr{color:#b00020}
+<style is:global>
+:root{--red:#e10613;--ink:#0e0e10;--mut:#6b6b73;--line:#e4e4e8;--bg:#f4f4f6}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink)}
+[hidden]{display:none!important}
+header{position:sticky;top:0;z-index:5;background:var(--ink);color:#fff;padding:12px 20px;display:flex;gap:12px;align-items:center;border-bottom:3px solid var(--red)}
+header b{font-size:1rem;letter-spacing:.08em}header span{margin-left:auto;opacity:.65;font-size:.85rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+header button{padding:7px 12px;font-size:.85rem}
+button{font:inherit;cursor:pointer;border:1px solid #cfcfd6;background:#fff;color:var(--ink);border-radius:8px;padding:9px 14px;transition:.15s}button:hover{border-color:var(--ink)}button:disabled{opacity:.5;cursor:wait}
+button.pri,#add,#pub{background:var(--red);color:#fff;border-color:var(--red);font-weight:700}button.pri:hover,#add:hover,#pub:hover{filter:brightness(1.1);border-color:var(--red)}
+#login{max-width:380px;margin:12vh auto;background:#fff;padding:30px;border-radius:12px;border-top:4px solid var(--red);box-shadow:0 10px 40px rgba(0,0,0,.08)}#login h2{margin:0 0 18px}#login button{width:100%}#lerr{color:#b00020;margin:12px 0 0}
+label{display:block;margin:0;font-weight:600;font-size:.88rem}
+input,select,textarea{display:block;width:100%;margin-top:5px;padding:10px 12px;border:1px solid #cfcfd6;border-radius:8px;font:inherit;background:#fff;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--red);outline-offset:-1px;border-color:var(--red)}
+#login label{margin-bottom:14px}
+main{max-width:1100px;margin:0 auto;padding:20px 18px 60px}
+#tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}#tabs button{border-radius:999px;padding:7px 15px;font-size:.88rem;background:#fff}#tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tool{display:flex;gap:10px;margin-bottom:14px;align-items:center;flex-wrap:wrap}.tool h1{margin:0;font-size:1.4rem;margin-right:auto}.tool small{color:var(--mut);font-weight:400;font-size:.9rem;margin-left:6px}.tool select{width:auto;margin:0;min-width:190px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:middle}tr:last-child td{border-bottom:0}
+th{background:#fafafb;font-size:.72rem;text-transform:uppercase;letter-spacing:.07em;color:var(--mut)}tbody tr:hover{background:#fafafb}
+td.act{text-align:right;white-space:nowrap}td.act button{padding:6px 11px;font-size:.85rem;margin-left:6px}.del{color:#b00020}.del:hover{border-color:#b00020!important;background:#fff5f6}
+.empty{padding:50px 20px;text-align:center;color:var(--mut)}
+.badge{display:inline-block;padding:2px 10px;border-radius:999px;font-size:.78rem;font-weight:700;background:#ececf0;color:#444}.badge.ok{background:#dff3e6;color:#0a6b36}.badge.warn{background:#fff1d6;color:#8a5a00}.badge.no{background:#fde1e4;color:#a0111c}
+dialog{border:0;border-radius:14px;padding:0;width:min(640px,94vw);max-height:92vh;overflow:auto;box-shadow:0 30px 80px rgba(0,0,0,.35)}dialog::backdrop{background:rgba(10,10,14,.55)}
+dialog h2{margin:0;padding:20px 24px;font-size:1.2rem;border-bottom:1px solid var(--line);border-top:4px solid var(--red)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:22px 24px}.grid .w{grid-column:1/-1}
+.grid label.chk{display:flex;align-items:center;gap:10px;font-weight:600}.grid label.chk input{width:20px;height:20px;margin:0;accent-color:var(--red)}
+.thumb{width:110px;height:72px;object-fit:cover;display:block;margin:6px 0;border-radius:8px;border:1px solid var(--line)}
+.bar2{position:sticky;bottom:0;background:#fff;display:flex;gap:10px;justify-content:flex-end;padding:14px 24px;border-top:1px solid var(--line)}
+#msg{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);padding:12px 20px;border-radius:10px;color:#fff;z-index:99;max-width:92vw;box-shadow:0 10px 30px rgba(0,0,0,.25);text-align:center}#msg.ok{background:#0a7a3d}#msg.err{background:#b00020}
+@media(max-width:720px){
+ header{padding:10px 12px}header b{font-size:.8rem}header span{display:none}main{padding:14px 12px 60px}
+ .grid{grid-template-columns:1fr;padding:18px}.bar2{padding:12px 18px}
+ table,tbody,tr,td{display:block;width:100%}thead{display:none}
+ tr{padding:12px 14px;border-bottom:1px solid var(--line)}td{border:0;padding:3px 0}td[data-l]::before{content:attr(data-l) " · ";color:var(--mut);font-size:.8rem}
+ td.act{padding-top:10px;text-align:left}td.act button{margin:0 8px 0 0}
+ .tool select{width:100%}#add{width:100%}.tool h1{width:100%}
+}
 </style></head>
 <body>
 <header><b>FC VACRESSE · ADMINISTRATION</b><span id="who"></span><button id="pub" hidden>Mettre à jour le site</button><button id="out">Déconnexion</button></header>
-<section id="login" hidden><h2>Connexion</h2><form id="lf"><label>E-mail<input id="em" type="email" required></label><label>Mot de passe<input id="pw" type="password" required></label><button class="pri" type="submit">Se connecter</button><p id="lerr"></p></form></section>
-<main id="app" hidden><div id="tabs"></div><div class="tool"><button id="add">+ Ajouter</button><select id="filter" hidden></select></div><table><thead><tr id="head"></tr></thead><tbody id="rows"></tbody></table></main>
+<section id="login" hidden><h2>Connexion</h2><form id="lf"><label>E-mail<input id="em" type="email" required autocomplete="username"></label><label>Mot de passe<input id="pw" type="password" required autocomplete="current-password"></label><button class="pri" type="submit">Se connecter</button><p id="lerr"></p></form></section>
+<main id="app" hidden><div id="tabs"></div><div class="tool"><h1 id="ttl"></h1><select id="filter" hidden></select><button id="add">+ Ajouter</button></div><div class="card"><table><thead><tr id="head"></tr></thead><tbody id="rows"></tbody></table></div></main>
 <dialog id="dlg"></dialog><div id="msg" hidden></div>
 <script>import '../../scripts/admin.js';</script>
 </body></html>
