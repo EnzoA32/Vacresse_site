@@ -11,7 +11,6 @@ const evs = [...clubEvents.filter(e => e.date >= today), ...clubEvents.filter(e 
 const f0 = items[0];
 const last = events.filter(e => e.score)[0];
 const short = (d) => new Date(d).toLocaleDateString('fr-BE',{day:'numeric',month:'short',timeZone:'Europe/Brussels'});
-const ghost = Array(6).fill('FC VACRESSE');
 const tick = '✶ FC VACRESSE ✶ ROYAL FOOTBALL CLUB ✶ SAISON ' + club.season + ' ';
 ---
 <Base title="Accueil">
@@ -26,7 +25,7 @@ const tick = '✶ FC VACRESSE ✶ ROYAL FOOTBALL CLUB ✶ SAISON ' + club.season
 <div class="sh rv"><small>Matchday</small><h2>Le prochain<br>rendez-vous</h2></div>
 <div class="mgrid">
 <div class="tabs rv" id="tabs">{items.map((t,i) => <button type="button" class={i===0?'on':''} data-i={i}><b>{t.name}</b><small>{t.iso ? short(t.iso) : 'À venir'}</small></button>)}</div>
-<a class="ft gr rv" id="ft" href={`/equipes/${f0.slug}`}><div class="ghost" aria-hidden="true">{ghost.map(g => <span>{g}</span>)}</div><div class="ft-in">
+<a class="ft gr rv" id="ft" href={`/equipes/${f0.slug}`}><div class="ft-in">
 <span class="lbl" id="ftn">{f0.name}</span>
 <div class="vs2"><span class="logo"><img src="/logo.jpg" alt="FC Vacresse"></span><b id="ftt">{f0.title}</b><span class="logo">?</span></div>
 <div class="ft-d" id="ftd">{f0.date}</div><div id="ftp">{f0.place}</div>
@@ -49,11 +48,11 @@ const tick = '✶ FC VACRESSE ✶ ROYAL FOOTBALL CLUB ✶ SAISON ' + club.season
 <section class="sec"><div class="wrap">
 <div class="sh rv"><small>Explorer</small><h2>Tout le club,<br>en un coup d'œil</h2></div>
 <div class="bento">
-<a class="bt b1 gr rv" href="/equipes"><div class="ghost" aria-hidden="true">{ghost.map(g => <span>{g}</span>)}</div><span class="arr">↗</span><small>✶ 01</small><div><b class="big">{teams.length}</b><h3>Nos équipes</h3><p class="chips">{teams.slice(0,8).map(t => <i>{t.name}</i>)}<i>+</i></p></div></a>
+<a class="bt b1 gr rv" href="/equipes"><span class="arr">↗</span><small>✶ 01</small><div><b class="big">{teams.length}</b><h3>Nos équipes</h3><p class="chips">{teams.slice(0,8).map(t => <i>{t.name}</i>)}<i>+</i></p></div></a>
 <a class="bt b2 paper gr rv" style="--d:.08s" href="/evenements"><span class="arr">↗</span><small>✶ 02</small><h3>Événements</h3><div class="mini">{evs.map(e => <p><b>{day(e.date)} {month(e.date)}</b> {e.title}</p>)}</div></a>
 <a class="bt b3 burg gr rv" style="--d:.16s" href="/matchs"><span class="arr">↗</span><small>✶ 03</small><h3>Matchs</h3>{last ? <p class="sc">{last.score}<em>{teamName(last.team)}</em></p> : <p>Tous les prochains matchs de toutes les catégories.</p>}</a>
 <a class="bt b4 rv" style="--d:.24s;background-image:linear-gradient(180deg,transparent 30%,rgba(0,0,0,.8)),url(/stade.jpg)" href="/club"><span class="arr">↗</span><small>✶ 04</small><h3>Le club</h3></a>
-<a class="bt b5 red gr rv" href="/contact"><div class="ghost" aria-hidden="true">{ghost.map(g => <span>{g}</span>)}</div><span class="arr">↗</span><small>✶ 05</small><h3>Rejoignez<br>le club</h3><span class="btn inv">Nous contacter</span></a>
+<a class="bt b5 red gr rv" href="/contact"><span class="arr">↗</span><small>✶ 05</small><h3>Rejoignez<br>le club</h3><span class="btn inv">Nous contacter</span></a>
 <a class="bt b6 paper gr rv" style="--d:.08s" href={club.shop} target="_blank" rel="noopener"><span class="arr">↗</span><small>✶ 06</small><h3>Boutique</h3><p>La boutique officielle du club.</p></a>
 <a class="bt b7 burg rv" style="--d:.16s" href={club.rbfa} target="_blank" rel="noopener"><span class="arr">↗</span><small>✶ 07</small><h3>Classements RBFA</h3><p>Les données officielles.</p></a>
 </div></div></section>
